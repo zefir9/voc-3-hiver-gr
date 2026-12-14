@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лексика: французский → русский</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:linear-gradient(160deg,#eef2fb,#f8fafc 45%,#eaf6f2);
+    color:#1e2330;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:28px 16px 70px;
+  }
+  .wrap{width:100%;max-width:760px}
+  h1{font-size:23px;margin:0 0 6px;letter-spacing:-.2px}
+  .sub{color:#6b7280;font-size:14px;margin:0 0 22px}
+  .card{
+    background:#fff;border:1px solid #e5eaf3;border-radius:18px;
+    padding:22px;box-shadow:0 8px 30px rgba(30,40,80,.07);
+  }
+  h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:#8b93a7;margin:0 0 14px;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .chip{
+    display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;
+    border:1.5px solid #dfe5f0;background:#fbfcfe;cursor:pointer;font-size:14px;
+    transition:.15s;user-select:none;
+  }
+  .chip:hover{border-color:#b9c6e2}
+  .chip input{accent-color:#2f5bd7;margin:0;cursor:pointer}
+  .chip:has(input:checked){background:#eef3ff;border-color:#8fa9ee;color:#1c3c96;font-weight:500}
+  .row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;margin-bottom:22px}
+  .field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#6b7280}
+  select{
+    padding:10px 12px;border-radius:10px;border:1.5px solid #dfe5f0;background:#fff;
+    font-size:14px;color:#1e2330;cursor:pointer;font-family:inherit;
+  }
+  .btn{
+    border:0;border-radius:12px;padding:13px 22px;font-size:15px;font-weight:600;
+    cursor:pointer;font-family:inherit;transition:.15s;
+  }
+  .btn.primary{background:#2f5bd7;color:#fff;box-shadow:0 4px 14px rgba(47,91,215,.3)}
+  .btn.primary:hover{background:#2549b3}
+  .btn.ghost{background:#f2f5fb;color:#41506e;border:1.5px solid #e0e7f3}
+  .btn.ghost:hover{background:#e8eefa}
+  .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+  .topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+  .badge{
+    font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;
+    color:#2f5bd7;background:#eef3ff;padding:5px 11px;border-radius:999px;white-space:nowrap;
+  }
+  .counter{font-size:13px;color:#8b93a7;white-space:nowrap}
+  .bar{height:7px;background:#eef1f7;border-radius:99px;overflow:hidden;margin-bottom:26px}
+  .bar-fill{height:100%;width:0;background:linear-gradient(90deg,#2f5bd7,#4f8ef7);border-radius:99px;transition:width .3s ease}
+  .question{
+    font-size:30px;font-weight:700;letter-spacing:-.4px;text-align:center;
+    margin:6px 0 4px;word-break:break-word;line-height:1.25;
+  }
+  .hintline{text-align:center;color:#9aa2b5;font-size:13px;margin-bottom:20px}
+  input[type=text]{
+    width:100%;padding:15px 16px;font-size:17px;border-radius:13px;
+    border:2px solid #dfe5f0;background:#fbfcfe;outline:none;font-family:inherit;
+    transition:.15s;color:#1e2330;
+  }
+  input[type=text]:focus{border-color:#2f5bd7;background:#fff;box-shadow:0 0 0 4px rgba(47,91,215,.1)}
+  input[type=text].ok{border-color:#16a34a;background:#f2fbf5}
+  input[type=text].err{border-color:#dc2626;background:#fef4f4}
+  input[type=text]:disabled{color:#41506e}
+  .feedback{margin-top:14px;font-size:15px;line-height:1.5;min-height:24px}
+  .feedback.ok{color:#15803d;font-weight:600}
+  .feedback.err{color:#b91c1c;font-weight:600}
+  .feedback .ans{color:#1e2330;font-weight:500}
+  .actions{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+  .actions .btn{flex:1;min-width:150px}
+  .score-line{display:flex;gap:22px;font-size:14px;color:#6b7280;margin-bottom:18px;flex-wrap:wrap}
+  .score-line b{color:#1e2330}
+  .result-num{font-size:46px;font-weight:800;letter-spacing:-2px;margin:0 0 4px}
+  .result-num small{font-size:20px;color:#9aa2b5;font-weight:600;letter-spacing:0}
+  .result-msg{color:#6b7280;margin:0 0 22px;font-size:15px}
+  .mistakes{margin:0 0 22px;padding:0;list-style:none;max-height:340px;overflow:auto}
+  .mistakes li{
+    padding:10px 12px;border-radius:10px;background:#fbfcfe;border:1px solid #eef1f7;
+    margin-bottom:8px;font-size:14.5px;line-height:1.45;
+  }
+  .mistakes .fr{font-weight:600}
+  .mistakes .ru{color:#15803d}
+  [hidden]{display:none !important}
+  .shake{animation:sh .3s}
+  @keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Лексика: французский → русский</h1>
+  <p class="sub">Тренажёр по чек-листу лексики · 114 слов и выражений</p>
+
+  <!-- НАСТРОЙКИ -->
+  <section id="setup" class="card">
+    <h2>Разделы</h2>
+    <div class="chips" id="cats"></div>
+
+    <div class="row">
+      <label class="field">
+        Количество вопросов
+        <select id="count">
+          <option value="10">10</option>
+          <option value="20" selected>20</option>
+          <option value="30">30</option>
+          <option value="50">50</option>
+          <option value="all">Все</option>
+        </select>
+      </label>
+    </div>
+
+    <button class="btn primary" id="startBtn" style="width:100%">Начать тренировку</button>
+  </section>
+
+  <!-- ТРЕНАЖЁР -->
+  <section id="quiz" class="card" hidden>
+    <div class="topline">
+      <span class="badge" id="catBadge"></span>
+      <span class="counter" id="counter"></span>
+    </div>
+    <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+
+    <div class="question" id="question"></div>
+    <div class="hintline">Переведите на русский язык</div>
+
+    <input type="text" id="answer" autocomplete="off" autocorrect="off"
+           autocapitalize="off" spellcheck="false" placeholder="Ваш ответ…">
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="actions">
+      <button class="btn primary" id="mainBtn">Проверить</button>
+      <button class="btn ghost" id="showBtn">Показать ответ</button>
+    </div>
+  </section>
+
+  <!-- РЕЗУЛЬТАТ -->
+  <section id="result" class="card" hidden>
+    <div class="result-num" id="resultNum"></div>
+    <p class="result-msg" id="resultMsg"></p>
+    <div class="score-line" id="scoreLine"></div>
+    <h2 id="mistakesTitle">Ошибки</h2>
+    <ul class="mistakes" id="mistakes"></ul>
+    <div class="actions">
+      <button class="btn primary" id="againBtn">Пройти заново</button>
+      <button class="btn ghost" id="retryWrongBtn" hidden>Повторить ошибки</button>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ================= ДАННЫЕ ================= */
+const CATS = {
+  v: "Глаголы",
+  n: "Существительные",
+  a: "Прилагательные",
+  e: "Наречия и обороты"
+};
+
+const RAW = [
+  /* ---------- 1. ГЛАГОЛЫ И ГЛАГОЛЬНЫЕ КОНСТРУКЦИИ ---------- */
+  ["v", "accepter", "принимать; соглашаться"],
+  ["v", "applaudir", "аплодировать"],
+  ["v", "arroser", "поливать"],
+  ["v", "assombrir", "затемнять; омрачать"],
+  ["v", "attraper", "поймать; успеть"],
+  ["v", "brancher", "подключать; включать"],
+  ["v", "consacrer (qch à qch)", "посвящать"],
+  ["v", "craindre", "бояться; опасаться"],
+  ["v", "déborder", "переливаться через край; переливаться; выкипать"],
+  ["v", "deviner", "догадываться"],
+  ["v", "donner sa démission", "подавать в отставку; увольняться"],
+  ["v", "entretenir", "содержать в порядке; обслуживать"],
+  ["v", "éteindre", "выключать; гасить"],
+  ["v", "exiger (que + Subj.)", "требовать"],
+  ["v", "gagner (un billet / un point)", "выигрывать"],
+  ["v", "supprimer", "удалять; отменять; упразднять"],
+  ["v", "manquer / rater", "пропускать; проваливать; упускать; опаздывать"],
+  ["v", "obtenir", "получать; добиваться"],
+  ["v", "offrir", "дарить; предлагать"],
+  ["v", "paraître", "казаться"],
+  ["v", "penser à (qch)", "думать; думать о"],
+  ["v", "plaindre / se plaindre (de)", "жалеть; жаловаться"],
+  ["v", "prévenir (qqn à l'avance)", "предупреждать"],
+  ["v", "profiter de (qch)", "пользоваться; наслаждаться"],
+  ["v", "proposer (qch à qqn)", "предлагать"],
+  ["v", "provoquer", "вызывать; провоцировать"],
+  ["v", "ranger (ses affaires)", "убирать; приводить в порядок"],
+  ["v", "réfléchir à (qch)", "размышлять; думать"],
+  ["v", "refroidir", "остывать"],
+  ["v", "refuser", "отказывать; отказываться"],
+  ["v", "relire", "перечитывать"],
+  ["v", "rendre (qch à qqn)", "возвращать; отдавать"],
+  ["v", "renoncer à (qch)", "отказываться"],
+  ["v", "réparer", "чинить; ремонтировать"],
+  ["v", "réserver (des places)", "бронировать"],
+  ["v", "réussir", "преуспевать; удаваться"],
+  ["v", "réviser (ses leçons)", "повторять"],
+  ["v", "s'excuser auprès de (qqn)", "извиняться"],
+  ["v", "s'habituer à (qch)", "привыкать"],
+  ["v", "s'inquiéter pour (qqn)", "беспокоиться"],
+  ["v", "s'occuper de (qch)", "заниматься"],
+  ["v", "se décider à (faire qch)", "решаться"],
+  ["v", "se dépêcher", "торопиться"],
+  ["v", "se fâcher", "сердиться; злиться"],
+  ["v", "se mettre à table", "садиться за стол"],
+  ["v", "se mettre en colère", "рассердиться; прийти в ярость"],
+  ["v", "se moquer de (qqn)", "насмехаться"],
+  ["v", "se préparer à (qch)", "готовиться"],
+  ["v", "se procurer (qch)", "доставать; приобретать"],
+  ["v", "se soucier de / avoir honte de", "стыдиться; заботиться"],
+  ["v", "se souvenir de (qch)", "помнить"],
+  ["v", "se taire", "замолчать"],
+  ["v", "suivre (un exemple)", "следовать"],
+  ["v", "tenter (une aventure)", "попробовать; рискнуть"],
+
+  /* ---------- 2. СУЩЕСТВИТЕЛЬНЫЕ ---------- */
+  ["n", "un banc", "скамейка"],
+  ["n", "un billet d'avion", "авиабилет"],
+  ["n", "le contenu", "содержание"],
+  ["n", "la cour", "двор"],
+  ["n", "des couleurs (f)", "краски; цвета"],
+  ["n", "une dictée", "диктант"],
+  ["n", "un discours", "речь"],
+  ["n", "un endroit / un lieu", "место"],
+  ["n", "une erreur", "ошибка"],
+  ["n", "un extrait / un passage", "отрывок"],
+  ["n", "un fiancé / une fiancée", "жених; невеста"],
+  ["n", "la forêt", "лес"],
+  ["n", "un homme d'affaires", "бизнесмен; деловой человек"],
+  ["n", "un homme politique", "политик"],
+  ["n", "un nuage", "туча; облако"],
+  ["n", "un orage", "гроза"],
+  ["n", "un poste", "должность; рабочее место"],
+  ["n", "un comportement / une conduite", "поведение"],
+  ["n", "la récréation", "перемена; перерыв"],
+  ["n", "une réparation", "ремонт"],
+  ["n", "un répondeur téléphonique", "автоответчик"],
+  ["n", "un retraité", "пенсионер"],
+  ["n", "le sable fin", "мелкий песок"],
+  ["n", "un scandale", "скандал"],
+  ["n", "un tarif réduit", "льготный тариф"],
+  ["n", "une tâche", "задача; дело"],
+  ["n", "un toit", "крыша"],
+  ["n", "une rédaction", "сочинение"],
+  ["n", "un poème", "стихотворение"],
+  ["n", "les élections (f)", "выборы"],
+
+  /* ---------- 3. ПРИЛАГАТЕЛЬНЫЕ И ПРИЧАСТИЯ ---------- */
+  ["a", "calme", "спокойный; тихий"],
+  ["a", "convenable", "подходящий"],
+  ["a", "désolé / chagriné", "огорчённый"],
+  ["a", "doux / douce", "сладкий; нежный; приятный"],
+  ["a", "étonné (que + Subj.)", "удивлённый"],
+  ["a", "fané(e)", "увядший; завядший"],
+  ["a", "fier / fière (de)", "гордый"],
+  ["a", "lumineux / lumineuse", "светлый"],
+  ["a", "multiple", "многочисленный; множественный"],
+  ["a", "ravi (que + Subj.)", "восхищённый; очень рад"],
+  ["a", "sage", "послушный; благоразумный"],
+  ["a", "vide", "пустой"],
+
+  /* ---------- 4. НАРЕЧИЯ, ПРЕДЛОГИ, ОБОРОТЫ ---------- */
+  ["e", "à l'avance", "заранее"],
+  ["e", "à grand bruit", "шумно; громко"],
+  ["e", "au centre de / au milieu de", "в центре; посреди"],
+  ["e", "auprès de", "около; перед; рядом"],
+  ["e", "avec impatience", "с нетерпением"],
+  ["e", "avoir besoin de", "нуждаться"],
+  ["e", "avoir l'impression que", "складывается впечатление что; впечатление что"],
+  ["e", "dès maintenant", "прямо сейчас; с этого момента"],
+  ["e", "en face de", "напротив"],
+  ["e", "en mauvais état", "в плохом состоянии; плохое состояние"],
+  ["e", "en plus / encore", "ещё"],
+  ["e", "l'autre jour", "на днях"],
+  ["e", "parmi", "среди"],
+  ["e", "régulièrement", "регулярно"],
+  ["e", "sans arrêt", "беспрерывно; постоянно"],
+  ["e", "sans hésiter", "не колеблясь; без раздумий"],
+  ["e", "tout de suite", "немедленно; сразу же"],
+  ["e", "la veille", "накануне"],
+  ["e", "le lendemain", "на следующий день; следующий день"]
+];
+
+const DATA = RAW.map(([c, fr, ru]) => ({ c, fr, ru }));
+
+/* ================= ПРОВЕРКА ОТВЕТА ================= */
+function norm(s){
+  return String(s).toLowerCase()
+    .replace(/ё/g, "е")
+    .replace(/[^a-zа-я0-9]+/g, " ")
+    .trim();
+}
+
+function containsSeq(big, small){
+  if(!small.length) return false;
+  for(let i = 0; i + small.length <= big.length; i++){
+    let ok = true;
+    for(let j = 0; j < small.length; j++){
+      if(big[i + j] !== small[j]){ ok = false; break; }
+    }
+    if(ok) return true;
+  }
+  return false;
+}
+
+function checkAnswer(userText, ruVariants){
+  const uW = norm(userText).split(" ").filter(Boolean);
+  if(!uW.length) return false;
+
+  const variants = ruVariants.split(";").map(v => norm(v)).filter(Boolean);
+
+  for(const v of variants){
+    const vW = v.split(" ").filter(Boolean);
+    if(!vW.length) continue;
+
+    // точное совпадение
+    if(vW.length === uW.length && vW.every((w, i) => w === uW[i])) return true;
+
+    // ответ пользователя содержит эталон ("думать о чём-л." содержит "думать")
+    if(containsSeq(uW, vW)) return true;
+
+    // ответ пользователя — часть эталона ("переливаться" для "переливаться через край")
+    if(norm(userText).length >= 4 && containsSeq(vW, uW)) return true;
+  }
+  return false;
+}
+
+/* ================= УТИЛИТЫ ================= */
+const $ = id => document.getElementById(id);
+function shuffle(a){
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function show(id){
+  ["setup", "quiz", "result"].forEach(x => $(x).hidden = (x !== id));
+}
+
+/* ================= СОСТОЯНИЕ ================= */
+const state = {
+  queue: [],
+  idx: 0,
+  score: 0,
+  mistakes: [],
+  answered: false,
+  wrongPool: []
+};
+
+/* ================= НАСТРОЙКИ ================= */
+(function buildCats(){
+  const box = $("cats");
+  Object.entries(CATS).forEach(([key, label]) => {
+    const n = DATA.filter(d => d.c === key).length;
+    const lab = document.createElement("label");
+    lab.className = "chip";
+    lab.innerHTML = `<input type="checkbox" value="${key}" checked> ${label} <span style="color:#9aa2b5;font-size:12.5px">(${n})</span>`;
+    box.appendChild(lab);
+  });
+})();
+
+$("startBtn").onclick = () => {
+  const sel = [...document.querySelectorAll('#cats input:checked')].map(i => i.value);
+  if(!sel.length){ alert("Выберите хотя бы один раздел"); return; }
+
+  let pool = DATA.filter(d => sel.includes(d.c));
+  shuffle(pool);
+
+  const n = $("count").value;
+  if(n !== "all") pool = pool.slice(0, Number(n));
+
+  startQuiz(pool);
+};
+
+/* ================= ЗАПУСК ================= */
+function startQuiz(items){
+  state.queue = items;
+  state.idx = 0;
+  state.score = 0;
+  state.mistakes = [];
+  state.answered = false;
+  show("quiz");
+  renderQuestion();
+}
+
+/* ================= ВОПРОС ================= */
+function renderQuestion(){
+  const q = state.queue[state.idx];
+  state.answered = false;
+
+  $("catBadge").textContent = CATS[q.c];
+  $("counter").textContent = `Вопрос ${state.idx + 1} из ${state.queue.length} · верно: ${state.score}`;
+  $("barFill").style.width = (state.idx / state.queue.length * 100) + "%";
+
+  $("question").textContent = q.fr;
+  $("feedback").textContent = "";
+  $("feedback").className = "feedback";
+
+  const inp = $("answer");
+  inp.value = "";
+  inp.disabled = false;
+  inp.className = "";
+  inp.focus();
+
+  $("mainBtn").textContent = "Проверить";
+  $("mainBtn").disabled = false;
+  $("showBtn").hidden = false;
+  $("showBtn").disabled = false;
+}
+
+function submit(reveal){
+  if(state.answered) return;
+
+  const q = state.queue[state.idx];
+  const inp = $("answer");
+  const value = inp.value.trim();
+
+  if(!reveal && !value){
+    inp.classList.add("shake");
+    setTimeout(() => inp.classList.remove("shake"), 320);
+    inp.focus();
+    return;
+  }
+
+  const ok = !reveal && checkAnswer(value, q.ru);
+  state.answered = true;
+  inp.disabled = true;
+  inp.className = ok ? "ok" : "err";
+
+  const prettyAnswer = q.ru.split(";").map(s => s.trim()).join(", ");
+
+  if(ok){
+    state.score++;
+    $("feedback").className = "feedback ok";
+    $("feedback").textContent = "✓ Верно!";
+  }else{
+    state.mistakes.push(q);
+    $("feedback").className = "feedback err";
+    $("feedback").innerHTML =
+      (reveal ? "Показан ответ. " : "✗ Неверно. ") +
+      `Правильный ответ: <span class="ans">${prettyAnswer}</span>`;
+  }
+
+  $("counter").textContent = `Вопрос ${state.idx + 1} из ${state.queue.length} · верно: ${state.score}`;
+  $("mainBtn").textContent = (state.idx + 1 >= state.queue.length) ? "Показать результат →" : "Далее →";
+  $("showBtn").hidden = true;
+}
+
+function next(){
+  state.idx++;
+  if(state.idx >= state.queue.length){
+    showResult();
+  }else{
+    renderQuestion();
+  }
+}
+
+$("mainBtn").onclick = () => state.answered ? next() : submit(false);
+$("showBtn").onclick = () => submit(true);
+
+document.addEventListener("keydown", e => {
+  if(e.key !== "Enter") return;
+  if($("quiz").hidden) return;
+  e.preventDefault();
+  if(state.answered) next(); else submit(false);
+});
+
+/* ================= РЕЗУЛЬТАТ ================= */
+function showResult(){
+  $("barFill").style.width = "100%";
+  show("result");
+
+  const total = state.queue.length;
+  const score = state.score;
+  const pct = Math.round(score / total * 100);
+
+  $("resultNum").innerHTML = `${score} <small>/ ${total} · ${pct}%</small>`;
+
+  let msg = "Нужно повторить материал.";
+  if(pct === 100) msg = "Идеально! Вся лексика усвоена. 🎉";
+  else if(pct >= 85) msg = "Отличный результат! Осталось немного доработать.";
+  else if(pct >= 65) msg = "Хороший результат, но есть над чем поработать.";
+  else if(pct >= 40) msg = "Неплохое начало — повторите слова и попробуйте снова.";
+  $("resultMsg").textContent = msg;
+
+  $("scoreLine").innerHTML =
+    `<span>Правильно: <b>${score}</b></span>
+     <span>Ошибок: <b>${total - score}</b></span>`;
+
+  const list = $("mistakes");
+  list.innerHTML = "";
+
+  if(state.mistakes.length){
+    $("mistakesTitle").hidden = false;
+    list.hidden = false;
+    state.mistakes.forEach(q => {
+      const li = document.createElement("li");
+      li.innerHTML = `<span class="fr">${q.fr}</span> — <span class="ru">${q.ru.split(";").map(s => s.trim()).join(", ")}</span>`;
+      list.appendChild(li);
+    });
+  }else{
+    $("mistakesTitle").hidden = true;
+    list.hidden = true;
+  }
+
+  $("retryWrongBtn").hidden = state.mistakes.length === 0;
+}
+
+$("againBtn").onclick = () => {
+  $("setup").hidden = false;
+  show("setup");
+};
+
+$("retryWrongBtn").onclick = () => {
+  const pool = shuffle([...state.mistakes]);
+  startQuiz(pool);
+};
+</script>
+</body>
+</html>
